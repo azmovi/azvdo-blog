@@ -15,7 +15,6 @@
 
 {% set tags = page.taxonomies.tags %}
 {% set posts = get_section(path="posts/_index.md") %}
-{% for post in posts.pages %}{{ <check_post post={post} /> }}{% endfor %}
 {% set others = [post for post in posts.pages if post.permalink != page.permalink] %}
 {% set ranked = [{"post": post, "shared_tags_then_days": ([tag for tag in post.taxonomies.tags if tag in tags] | length) * 1000000 + (post.date | date(format="%s") | int) // 86400} for post in others] %}
 {% set related = [item.post for item in ranked | sort(attribute="shared_tags_then_days")][::-1][:2] %}
